@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pincerna · Texas Price Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="header-stripe"></div>
+
+<header>
+  <div>
+    <div class="header-eyebrow">Bodegas Pincerna · DO León</div>
+    <h1>Texas Price<br><span>Calculator</span></h1>
+  </div>
+  <div class="header-meta">
+    <div class="state-badge">★ Texas Market 2025</div>
+    <div class="tax-note">TTB Federal + Texas State Excise · Verified</div>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- ── LEFT PANEL ── -->
+  <div class="left-panel">
+
+    <!-- Product -->
+    <div class="section">
+      <div class="section-label">Pincerna Product</div>
+      <div class="product-list">
+        <div class="product-item active" onclick="selectProduct(this, 'Prieto Picudo Tinto', 13.5, 'still', 5.00)">
+          <div>
+            <div class="product-name">Prieto Picudo Tinto</div>
+            <div class="product-sub">750ml · Still · 13.5% ABV</div>
+          </div>
+          <div class="product-exw">€5.00</div>
+        </div>
+        <div class="product-item" onclick="selectProduct(this, 'Albarín Blanco', 12.5, 'still', 5.00)">
+          <div>
+            <div class="product-name">Albarín Blanco</div>
+            <div class="product-sub">750ml · Still · 12.5% ABV</div>
+          </div>
+          <div class="product-exw">€5.00</div>
+        </div>
+        <div class="product-item" onclick="selectProduct(this, 'Rosado PP', 12.5, 'still', 5.00)">
+          <div>
+            <div class="product-name">Rosado PP</div>
+            <div class="product-sub">750ml · Still · 12.5% ABV</div>
+          </div>
+          <div class="product-exw">€5.00</div>
+        </div>
+        <div class="product-item" onclick="selectProduct(this, 'Tinto Sumiller', 13.5, 'still', 6.30)">
+          <div>
+            <div class="product-name">Tinto Sumiller</div>
+            <div class="product-sub">750ml · Still · 13.5% ABV</div>
+          </div>
+          <div class="product-exw">€6.30</div>
+        </div>
+        <div class="product-item" onclick="selectProduct(this, 'La Retorcida', 14.5, 'still_hi', 16.00)">
+          <div>
+            <div class="product-name">La Retorcida</div>
+            <div class="product-sub">750ml · Still · 14.5% ABV</div>
+          </div>
+          <div class="product-exw">€16.00</div>
+        </div>
+        <div class="product-item" onclick="selectProduct(this, 'Fafila Petriz Barrica', 13.5, 'still', 7.30)">
+          <div>
+            <div class="product-name">Fafila Petriz Barrica</div>
+            <div class="product-sub">750ml · Still · 13.5% ABV</div>
+          </div>
+          <div class="product-exw">€7.30</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom EXW -->
+    <div class="section">
+      <div class="section-label">Custom EXW Override</div>
+      <div class="field">
+        <label>EXW Price (bodega)</label>
+        <div class="input-row">
+          <input type="number" id="exw" value="5.00" step="0.10" min="0" oninput="calculate()">
+          <span class="input-unit">EUR / bottle</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>EUR / USD Exchange Rate</label>
+        <div class="input-row">
+          <input type="number" id="fx" value="1.085" step="0.005" oninput="calculate()">
+          <span class="input-unit">USD/EUR</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Margins -->
+    <div class="section">
+      <div class="section-label">Distribution Margins</div>
+      <div class="field">
+        <label>Freight (ocean, % of FOB)</label>
+        <div class="input-row">
+          <input type="number" id="flete" value="8" step="0.5" oninput="calculate()">
+          <span class="input-unit">%</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>Importer margin</label>
+        <div class="input-row">
+          <input type="number" id="mImp" value="28" step="1" oninput="calculate()">
+          <span class="input-unit">%</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>Distributor margin (Texas)</label>
+        <div class="input-row">
+          <input type="number" id="mDist" value="25" step="1" oninput="calculate()">
+          <span class="input-unit">%</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>Retail margin</label>
+        <div class="input-row">
+          <input type="number" id="mRetail" value="33" step="1" oninput="calculate()">
+          <span class="input-unit">%</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>On-trade multiplier (bar / restaurant)</label>
+        <div class="input-row">
+          <input type="number" id="mOn" value="3.0" step="0.1" oninput="calculate()">
+          <span class="input-unit">×</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tax summary -->
+    <div class="section">
+      <div class="section-label">Real Tax Rates 2025</div>
+      <div class="tax-pills">
+        <div class="tax-pill">US Tariff (EU Deal) <span class="val" id="pill-tariff">15%</span></div>
+        <div class="tax-pill">Federal FET ≤14% <span class="val">$1.07/gal</span></div>
+        <div class="tax-pill">Federal FET >14% <span class="val">$1.57/gal</span></div>
+        <div class="tax-pill">TX Excise ≤14% <span class="val">$0.20/gal</span></div>
+        <div class="tax-pill">TX Excise >14% <span class="val">$0.408/gal</span></div>
+        <div class="tax-pill">TX Sales Tax <span class="val">8.25%</span></div>
+      </div>
+    </div>
+
+  </div><!-- /left-panel -->
+
+  <!-- ── RIGHT PANEL ── -->
+  <div class="right-panel">
+
+    <!-- Tariff warning -->
+    <div class="tariff-warn">
+      <span>⚠</span>
+      <span>EU-US Trade Deal (July 2025): 15% "all-inclusive" tariff on EU wine imports to USA. Wine NOT exempt despite negotiations. Effective August 2025, replacing prior 10-20% variable rates. Verify current rate with customs broker before shipping.</span>
+    </div>
+
+    <!-- Price chain -->
+    <div class="price-chain">
+      <div class="chain-node">
+        <span class="node-label">EXW</span>
+        <span class="node-usd" id="c-exw">—</span>
+        <span class="node-eur" id="c-exw-e">—</span>
+        <span class="node-mult">1.00×</span>
+      </div>
+      <div class="chain-node">
+        <span class="node-label">Landed Cost</span>
+        <span class="node-usd" id="c-landed">—</span>
+        <span class="node-eur" id="c-landed-e">—</span>
+        <span class="node-mult" id="m-landed">—</span>
+      </div>
+      <div class="chain-node">
+        <span class="node-label">Importer</span>
+        <span class="node-usd" id="c-imp">—</span>
+        <span class="node-eur" id="c-imp-e">—</span>
+        <span class="node-mult" id="m-imp">—</span>
+      </div>
+      <div class="chain-node">
+        <span class="node-label">Distributor</span>
+        <span class="node-usd" id="c-dist">—</span>
+        <span class="node-eur" id="c-dist-e">—</span>
+        <span class="node-mult" id="m-dist">—</span>
+      </div>
+      <div class="chain-node highlight">
+        <span class="node-label">Retail SRP</span>
+        <span class="node-usd" id="c-retail">—</span>
+        <span class="node-eur" id="c-retail-e">—</span>
+        <span class="node-mult" id="m-retail">—</span>
+      </div>
+    </div>
+
+    <!-- On-trade -->
+    <div class="ontrade-bar">
+      <div class="ontrade-label">
+        <div class="ontrade-title">On-Trade (Bar / Restaurant Price)</div>
+        <div class="ontrade-sub">Bottle price on wine list · Texas market standard</div>
+      </div>
+      <div class="ontrade-price">
+        <div class="ontrade-usd" id="c-ontrade">—</div>
+        <div class="ontrade-eur" id="c-ontrade-e">—</div>
+      </div>
+    </div>
+
+    <!-- Position bar -->
+    <div class="position-bar">
+      <span class="pos-label">Market position</span>
+      <div class="pos-track">
+        <div class="pos-fill" id="pos-fill" style="width:0%"></div>
+        <div class="pos-marker" id="pos-marker" style="left:0%"></div>
+      </div>
+      <span class="pos-seg-id" id="pos-label">—</span>
+    </div>
+
+    <!-- Breakdown grid -->
+    <div class="breakdown-grid">
+      <!-- Import costs -->
+      <div class="breakdown-section">
+        <div class="breakdown-title">Import Cost Breakdown</div>
+        <div class="breakdown-row">
+          <span class="br-label">FOB (EXW)</span>
+          <span class="br-val" id="b-fob">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="br-label">Ocean freight</span>
+          <span class="br-val tax" id="b-flete">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="br-label">Insurance (1.5%)</span>
+          <span class="br-val tax" id="b-seg">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="br-label">CIF value</span>
+          <span class="br-val" id="b-cif">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="br-label">US Tariff <span id="tariff-label">(10%)</span></span>
+          <span class="br-val tax" id="b-tariff">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="br-label">Federal Excise Tax</span>
+          <span class="br-val tax" id="b-fet">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="br-label">Texas Excise Tax</span>
+          <span class="br-val tax" id="b-tex">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="br-label">Customs clearance</span>
+          <span class="br-val tax" id="b-customs">—</span>
+        </div>
+        <div class="breakdown-row" style="margin-top:4px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08)">
+          <span class="br-label" style="color:var(--gold)">LANDED COST</span>
+          <span class="br-val total" id="b-landed">—</span>
+        </div>
+      </div>
+
+      <!-- Margin stack -->
+      <div class="breakdown-section">
+        <div class="breakdown-title">Margin Stack</div>
+        <div class="breakdown-row">
+          <span class="br-label">Landed Cost</span>
+          <span class="br-val" id="s-landed">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="br-label">+ Importer margin</span>
+          <span class="br-val tax" id="s-imp-add">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="br-label">= Importer price</span>
+          <span class="br-val" id="s-imp">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="br-label">+ Distributor margin</span>
+          <span class="br-val tax" id="s-dist-add">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="br-label">= Distributor price</span>
+          <span class="br-val" id="s-dist">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="br-label">+ Retail margin</span>
+          <span class="br-val tax" id="s-ret-add">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="br-label">+ TX Sales Tax (8.25%)</span>
+          <span class="br-val tax" id="s-sales">—</span>
+        </div>
+        <div class="breakdown-row" style="margin-top:4px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08)">
+          <span class="br-label" style="color:var(--gold)">RETAIL SRP (incl. tax)</span>
+          <span class="br-val total" id="s-retail">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Market reference -->
+    <div class="market-ref">
+      <div class="market-title">Texas Retail Market Reference (Spanish Wines)</div>
+      <div class="market-items">
+        <div class="market-item">
+          <div class="mi-brand">Entry Spanish</div>
+          <div class="mi-origin">Spain · Value</div>
+          <div class="mi-price">$8–12</div>
+          <div class="mi-sub">Total Beverage, H-E-B</div>
+          <span class="seg-tag seg-entry">Entry</span>
+        </div>
+        <div class="market-item">
+          <div class="mi-brand">Rioja Joven</div>
+          <div class="mi-origin">Rioja · Standard</div>
+          <div class="mi-price">$12–18</div>
+          <div class="mi-sub">Spec's, Total Wine</div>
+          <span class="seg-tag seg-standard">Standard</span>
+        </div>
+        <div class="market-item">
+          <div class="mi-brand">Ribera Crianza</div>
+          <div class="mi-origin">Ribera del Duero</div>
+          <div class="mi-price">$18–30</div>
+          <div class="mi-sub">Total Wine, fine dining</div>
+          <span class="seg-tag seg-premium">Premium</span>
+        </div>
+        <div class="market-item yours" id="your-card">
+          <div class="mi-brand" id="yc-name">Pincerna</div>
+          <div class="mi-origin">DO León · Spain</div>
+          <div class="mi-price" id="yc-price">—</div>
+          <div class="mi-sub">Your calculated SRP</div>
+          <span class="seg-tag seg-yours" id="yc-seg">Calculating...</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /right-panel -->
+</div><!-- /main -->
+
+<script src="script.js"></script>
+</body>
+</html>
